@@ -148,25 +148,7 @@ caja.innerHTML = desbloqueado ? "🎁" : "🔒";
 
 
 caja.onclick=function(){
-for(let i = 0; i < 80; i++){
-
-let fuego = document.createElement("div");
-
-fuego.innerHTML = "🎆";
-
-fuego.style.position = "fixed";
-fuego.style.left = Math.random()*100 + "vw";
-fuego.style.top = "50%";
-fuego.style.fontSize = "30px";
-fuego.style.animation = "subir 2s ease-out";
-
-document.body.appendChild(fuego);
-
-setTimeout(()=>{
-fuego.remove();
-},2000);
-
-}
+  
 if(desbloqueado){
 
 document.getElementById("mensaje").style.display="block";
@@ -339,17 +321,5 @@ Te quiero mucho.
 
 </div>
 
-<style>
-@keyframes subir{
-from{
-transform:translateY(0);
-opacity:1;
-}
-to{
-transform:translateY(-300px);
-opacity:0;
-}
-}
-</style>
 </body>
 </html>
