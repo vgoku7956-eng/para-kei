@@ -85,7 +85,10 @@ to{transform:translateY(100vh);}
 <h3>Juntos desde hace:</h3>
 <p id="tiempo"></p>
 </div>
-
+<div class="caja">
+<h3>🎁 Próximo regalo en:</h3>
+<p id="proximo"></p>
+</div>
 <div class="regalos" id="regalos"></div>
 
 <div class="mensaje" id="mensaje"></div>
@@ -174,7 +177,29 @@ let inicio = new Date(2024,3,19);
 
 
 function contador(){
+function cuentaRegresiva(){
 
+let ahora = new Date();
+
+let manana = new Date();
+
+manana.setDate(ahora.getDate()+1);
+manana.setHours(5,0,0,0);
+
+let diferencia = manana - ahora;
+
+let horas = Math.floor(diferencia/(1000*60*60));
+let minutos = Math.floor((diferencia%(1000*60*60))/(1000*60));
+let segundos = Math.floor((diferencia%(1000*60))/1000);
+
+document.getElementById("proximo").innerHTML =
+horas+" horas "+minutos+" minutos "+segundos+" segundos ❤️";
+
+}
+
+setInterval(cuentaRegresiva,1000);
+cuentaRegresiva();
+  
 let ahora = new Date();
 
 let diferencia = ahora - inicio;
