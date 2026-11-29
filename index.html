@@ -1,51 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Para Kei ❤️</title>
 
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(#ffd6e7, #fff);
-  text-align: center;
-  color: #b30059;
+body{
+margin:0;
+font-family:Arial,sans-serif;
+text-align:center;
+color:white;
+background:linear-gradient(#b3003b,#0b5d1e);
+min-height:100vh;
 }
 
-h1 {
-  margin-top: 30px;
+h1{
+font-size:35px;
+margin-top:30px;
 }
 
-.container {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  padding: 20px;
+.caja{
+background:rgba(255,255,255,.2);
+margin:20px;
+padding:20px;
+border-radius:20px;
 }
 
-.day {
-  background: white;
-  border-radius: 15px;
-  padding: 20px 5px;
-  box-shadow: 0 4px 10px #aaa;
-  cursor: pointer;
-  font-size: 20px;
+.regalos{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+padding:20px;
 }
 
-.day:hover {
-  transform: scale(1.05);
+.regalo{
+background:white;
+color:#b3003b;
+padding:20px 5px;
+border-radius:15px;
+font-size:25px;
+cursor:pointer;
 }
 
-#mensaje {
-  margin: 20px;
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  display: none;
-  font-size: 18px;
+.bloqueado{
+opacity:.5;
 }
+
+.mensaje{
+display:none;
+background:white;
+color:#b3003b;
+margin:20px;
+padding:20px;
+border-radius:20px;
+font-size:20px;
+}
+
+img{
+max-width:250px;
+border-radius:20px;
+}
+
+.nieve{
+position:fixed;
+top:-10px;
+animation:caer linear infinite;
+}
+
+@keyframes caer{
+to{transform:translateY(100vh);}
+}
+
 </style>
 </head>
 
@@ -54,47 +81,165 @@ h1 {
 <h1>❤️ Para Kei ❤️</h1>
 <h2>De Seba 💕</h2>
 
-<div class="container">
-<script>
-let mensajes = [
-"Gracias por llegar a mi vida ❤️",
-"Eres una persona muy especial para mí 💕",
-"Me encanta compartir momentos contigo 🥰",
-"Siempre quiero verte feliz ❤️",
-"Eres mi persona favorita ✨",
-"Gracias por cada sonrisa 😍",
-"Contigo todo es más bonito 💖",
-"Espero seguir creando recuerdos contigo 🌹",
-"Me haces sentir muy feliz ❤️",
-"Siempre estaré apoyándote 💕",
-"Eres increíble 🥰",
-"Me encanta tu forma de ser 💗",
-"Gracias por ser tú ❤️",
-"Un día más queriéndote 💕",
-"Me haces sonreír 😄",
-"Me siento afortunado de tenerte ✨",
-"Nunca olvides lo especial que eres ❤️",
-"Te admiro mucho 💖",
-"Gracias por estar conmigo 🥰",
-"Quiero vivir muchos momentos contigo 🌎",
-"Siempre tendrás un lugar especial en mi corazón ❤️",
-"Me encanta nuestra historia 💕",
-"Eres una bendición para mí ✨",
-"Te quiero mucho, Kei ❤️"
-];
-
-for(let i=0;i<24;i++){
- document.write(`<div class="day" onclick="abrir(${i})">🎁 ${i+1}</div>`);
-}
-
-function abrir(i){
- document.getElementById("mensaje").style.display="block";
- document.getElementById("mensaje").innerHTML=mensajes[i];
-}
-</script>
+<div class="caja">
+<h3>Juntos desde hace:</h3>
+<p id="tiempo"></p>
 </div>
 
-<div id="mensaje"></div>
+<div class="regalos" id="regalos"></div>
+
+<div class="mensaje" id="mensaje"></div>
+<script>
+
+const mensajes = [
+"Gracias por llegar a mi vida, Kei ❤️",
+"Eres una persona muy especial para mí 💕",
+"Me encanta cada momento contigo 🥰",
+"Siempre quiero verte feliz ❤️",
+"Un recuerdo hermoso de nosotros 📸",
+"Gracias por estos 2 años y 7 meses juntos 💖",
+"Una canción que me recuerda a ti 🎵",
+"Me haces sonreír incluso en días difíciles ❤️",
+"Siempre voy a apoyarte 💕",
+"Otro recuerdo especial nuestro 📸",
+"Me encanta tu forma de ser 🥰",
+"Gracias por ser tú ❤️",
+"Un mensaje secreto solo para ti 💌",
+"Me encanta nuestra historia 💖",
+"Quiero seguir creando recuerdos contigo ✨",
+"Siempre tendrás un lugar especial en mi corazón ❤️",
+"Me siento feliz de tenerte 🥰",
+"Gracias por todos nuestros momentos 💕",
+"Eres increíble ❤️",
+"Nunca olvides lo mucho que vales ✨",
+"Te quiero muchísimo 💖",
+"Estoy agradecido por tenerte ❤️",
+"Ya casi llega la sorpresa final 🎄",
+"Este es mi regalo más especial para ti, Kei ❤️"
+];
+
+
+let regalos = document.getElementById("regalos");
+
+let fecha = new Date();
+
+
+for(let i=0;i<24;i++){
+
+let numero = i+1;
+
+let desbloqueado = fecha.getMonth()==11 && fecha.getDate()>=numero;
+
+let caja = document.createElement("div");
+
+caja.className = desbloqueado ? "regalo" : "regalo bloqueado";
+
+caja.innerHTML = desbloqueado ? "🎁" : "🔒";
+
+
+caja.onclick=function(){
+
+if(desbloqueado){
+
+document.getElementById("mensaje").style.display="block";
+
+document.getElementById("mensaje").innerHTML =
+mensajes[i];
+
+}else{
+
+alert("Este regalo todavía está esperando su momento ❤️");
+
+}
+
+};
+
+
+regalos.appendChild(caja);
+
+}
+
+
+
+// contador
+
+let inicio = new Date(2024,3,19);
+
+
+function contador(){
+
+let ahora = new Date();
+
+let diferencia = ahora - inicio;
+
+let dias = Math.floor(diferencia/(1000*60*60*24));
+
+document.getElementById("tiempo").innerHTML =
+"❤️ "+dias+" días juntos ❤️";
+
+}
+
+contador();
+  
+// nieve ❄️
+
+for(let i=0;i<40;i++){
+
+let n=document.createElement("div");
+
+n.className="nieve";
+n.innerHTML="❄️";
+n.style.left=Math.random()*100+"%";
+n.style.animationDuration=(3+Math.random()*5)+"s";
+
+document.body.appendChild(n);
+
+}
+
+
+</script>
+
+
+<div class="caja">
+
+<h2>Recuerdos nuestros ❤️</h2>
+
+<p>Aquí pondremos nuestras fotos especiales 📸</p>
+
+<img src="foto1.jpg">
+
+<br><br>
+
+<img src="foto2.jpg">
+
+</div>
+
+
+<div class="caja">
+
+<h2>Una canción para ti 🎵</h2>
+
+<audio controls>
+
+<source src="cancion.mp3" type="audio/mpeg">
+
+</audio>
+
+</div>
+
+
+<div class="caja">
+
+<h2>❤️ Kei ❤️</h2>
+
+<p>
+Gracias por estos 2 años, 7 meses y 10 días.
+Espero seguir creando muchos recuerdos contigo.
+Te quiero mucho.
+</p>
+
+</div>
+
 
 </body>
 </html>
