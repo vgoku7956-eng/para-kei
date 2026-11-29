@@ -198,6 +198,44 @@ horas+" horas "+minutos+" minutos "+segundos+" segundos ❤️";
 }
 
 setInterval(cuentaRegresiva,1000);
+function cuentaRegresiva(){
+
+let ahora = new Date();
+let siguiente = null;
+
+for(let i = 1; i <= 24; i++){
+
+let fechaRegalo = new Date(
+ahora.getFullYear(),
+11,
+i,
+5,0,0
+);
+
+if(fechaRegalo > ahora){
+siguiente = fechaRegalo;
+break;
+}
+
+}
+
+if(siguiente){
+
+let diferencia = siguiente - ahora;
+
+let dias = Math.floor(diferencia/(1000*60*60*24));
+let horas = Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
+let minutos = Math.floor((diferencia%(1000*60*60))/(1000*60));
+let segundos = Math.floor((diferencia%(1000*60))/1000);
+
+document.getElementById("proximo").innerHTML =
+dias+" días "+horas+" horas "+minutos+" minutos "+segundos+" segundos ❤️";
+
+}
+
+}
+
+setInterval(cuentaRegresiva,1000);
 cuentaRegresiva();
   
 let ahora = new Date();
